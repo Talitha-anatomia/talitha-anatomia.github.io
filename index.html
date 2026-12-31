@@ -55,15 +55,16 @@ footer{font-size:10px;color:#68728c;margin-top:40px;text-align:center}footer a{c
 <div id="dentro" class="glass" hidden><h3>✓ Sei nella wishlist</h3><p>Riceverai via email gli aggiornamenti.</p><a class="btn" id="apri" href="demo/">Apri la demo →</a></div>
 </div>
 <h2>Nella <span>demo</span></h2>
-<p class="centro">L’app vera per 5 minuti, con tre organi da esplorare.</p>
+<p class="centro">Un assaggio dell’app vera, senza limiti di tempo. Il resto arriva con la versione completa.</p>
 <div class="cards">
-<div class="glass"><img src="img/d_cuore.webp" alt=""><div style="display:block;padding:0"><h3>Cuore</h3><p>Valvole, interno, sangue e patologie in 3D.</p></div></div>
-<div class="glass"><img src="img/d_polmoni.webp" alt=""><div style="display:block;padding:0"><h3>Polmoni</h3><p>Lobi, bronchi e patologie in 3D.</p></div></div>
-<div class="glass"><img src="img/d_fegato.webp" alt=""><div style="display:block;padding:0"><h3>Fegato</h3><p>Anatomia, interno e patologie in 3D.</p></div></div>
+<div class="glass"><img src="img/d_cuore.webp" alt=""><div style="display:block;padding:0"><h3>Cuore</h3><p>Ruotalo, entra al suo interno e guarda un infarto in 3D.</p></div></div>
+<div class="glass"><img src="img/d_polmoni.webp" alt=""><div style="display:block;padding:0"><h3>Polmoni</h3><p>Esplora e isola i lobi in 3D.</p></div></div>
+<div class="glass"><img src="img/d_fegato.webp" alt=""><div style="display:block;padding:0"><h3>Fegato</h3><p>Esploralo e isolalo in 3D.</p></div></div>
 </div>
+<p class="centro" style="margin-top:16px">🔒 Nell’app completa: tutto il corpo, patologie, esercizi e quiz.</p>
 <footer><details><summary>Privacy e crediti · Z-Anatomy, CC BY-SA 4.0</summary>
 <p>TALITHA è uno strumento di studio, non dà pareri medici.</p>
-<p id="privacy">Questa pagina non usa cookie di tracciamento. L’iscrizione avviene su un modulo Tally, con la sua informativa. Il tuo browser ricorda soltanto che ti sei iscritto e il tempo di demo rimasto. È ospitata da GitHub Pages, che può registrare dati tecnici come l’indirizzo IP. Contatto: talitha.medapp@gmail.com</p>
+<p id="privacy">Questa pagina non usa cookie di tracciamento. L’iscrizione avviene su un modulo Tally, con la sua informativa. Il tuo browser ricorda soltanto che ti sei iscritto. È ospitata da GitHub Pages, che può registrare dati tecnici come l’indirizzo IP. Contatto: talitha.medapp@gmail.com</p>
 <p>Modello anatomico: <a href="https://www.z-anatomy.com">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) e BodyParts3D, The Database Center for Life Science (CC BY 4.0). Le immagini sono condivise con la stessa licenza CC BY-SA 4.0.</p>
 </details></footer></main>
 <script src="https://tally.so/widgets/embed.js"></script>
@@ -71,8 +72,7 @@ footer{font-size:10px;color:#68728c;margin-top:40px;text-align:center}footer a{c
 const $=id=>document.getElementById(id);
 if(window.Tally)Tally.loadEmbeds();else document.querySelectorAll('iframe[data-tally-src]').forEach(f=>f.src=f.dataset.tallySrc);
 const leggi=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-function dentro(){$('modulo').style.display='none';$('dentro').hidden=false;$('vai').textContent='Apri la demo →';$('vai').href='demo/';
-if(leggi('talitha_demo2')==='0'){$('vai').textContent='Demo già usata';$('vai').href='#lista';$('apri').hidden=true}}
+function dentro(){$('modulo').style.display='none';$('dentro').hidden=false;$('vai').textContent='Apri la demo →';$('vai').href='demo/';}
 if(leggi('talitha_demo')!==null)dentro();
 window.addEventListener('pageshow',()=>{if(leggi('talitha_demo')!==null)dentro()});
 window.addEventListener('message',e=>{if(e.origin!=='https://tally.so'||typeof e.data!=='string'||!e.data.includes('Tally.FormSubmitted'))return;
